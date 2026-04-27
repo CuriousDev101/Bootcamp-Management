@@ -438,44 +438,91 @@ export const sendTaskCompletionEmail = async (name: string, email: string, task:
   
 };
 
-export const sendTaskGradeEmail = async (name: string, email: string, task: string) => {
-  const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">Task Grade</h2>
-      <p>Dear <strong></strong>,</p>
-      <p>Your task <strong>${task}</strong> has been graded.</p>
-      <p>Please check the portal for updates.</p>
-      
-      <p style="margin-top: 30px; font-size: 12px; color: #666;">
-        If you didn't request this, please ignore this email.
-      </p>
-    </div>
-  `;
+// export const sendTaskGradeEmail = async (name: string, email: string, task: string) => {
+//   const html = `
+//     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+//       <h2 style="color: #333;">Task Grade</h2>
+//       <p>Dear <strong></strong>,</p>
+//       <p>Your task <strong>${task}</strong> has been graded.</p>
+//       <p>Please check the portal for updates.</p>
+//
+//       <p style="margin-top: 30px; font-size: 12px; color: #666;">
+//         If you didn't request this, please ignore this email.
+//       </p>
+//     </div>
+//   `;
+//
+//   const text = `
+//     Task Grade
+//
+//     Dear ${name},
+//
+//     Your task ${task} has been graded.
+//
+//     Please check the portal for updates.
+//
+//     If you didn't request this, please ignore this email.
+//   `;  
+//
+//   try {
+//     const job = await emailQueue.add("send-task-grade-email", {
+//       to: email,
+//       subject: "Task Grade",
+//       html,
+//       text,
+//     });
+//     logger.info (`Task grade email queued  for ${email}, job ID: ${job.id}`);
+//     return job;
+//   } catch (error) {
+//     logger.error(`Failed to queue task grade email for ${email}:`, error);
+//     throw error;
+//   }
+//
+// };
 
-  const text = `
-    Task Grade
-    
-    Dear ${name},
-    
-    Your task ${task} has been graded.
-    
-    Please check the portal for updates.
-    
-    If you didn't request this, please ignore this email.
-  `;  
+export const sendTaskGradeEmail = async (email: string, taskGrade: any) => {     
+ const html =`
+ <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+ <h2 style="color: #333;">Task Grade</h2>
+ <p>Dear <strong></strong>,</p>
+ <p>Your task <strong>${taskGrade.taskTitle}</strong> has been graded.</p>
+ <p>Score: ${taskGrade.score}/100</p>
+ <p>Feedback: ${taskGrade.feedback || "No specific feedback provided."}</p>
+ <p>View full details in the student portal.</p>
+ <p style="margin-top: 30px; font-size: 12px; color: #666;">
+ If you didn't request this, please ignore this email.
+ </p>
+ </div>
+ `;
 
-  try {
-    const job = await emailQueue.add("send-task-grade-email", {
-      to: email,
-      subject: "Task Grade",
-      html,
-      text,
-    });
-    logger.info (`Task grade email queued  for ${email}, job ID: ${job.id}`);
-    return job;
-  } catch (error) {
-    logger.error(`Failed to queue task grade email for ${email}:`, error);
-    throw error;
-  }
-  
+ const text = `
+ Task Graded: ${taskGrade.taskTitle}
+ 
+ Dear ${email},
+ 
+ Your task ${taskGrade.taskTitle} has been graded.
+ 
+ Score: ${taskGrade.score}/100
+ 
+ Feedback: ${taskGrade.feedback || "No specific feedback provided."}
+ 
+ View full details in the student portal.
+ 
+ If you didn't request this, please ignore this email.
+ `;
+
+ try {
+   const job = await emailQueue.add("send-task-grade-email", {
+     to: email,
+     subject: "Task Grade",
+     html,
+     text,
+   });
+   logger.info(`Task grade email queued  for ${email}, job ID: ${job.id}`);
+   return job;
+ } catch (error) {
+   logger.error(`Failed to queue task grade email for ${email}:`, error);
+   throw error;
+ }
+ 
 };

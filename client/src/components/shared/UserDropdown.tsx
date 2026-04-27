@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { User, Settings, LogOut } from 'lucide-react';
-import { clearCredentials, selectUser, selectActiveRole } from '../../features/auth/authSlice';
+import { clearCredentials, selectUser, selectActiveRole, selectActiveDivisionId } from '../../features/auth/authSlice';
 
 const ROLE_LABELS: Record<string, string> = {
   super_admin: 'Super Admin',
@@ -14,6 +14,7 @@ export default function UserDropdown() {
   const dispatch = useDispatch();
   const user = useSelector(selectUser);
   const activeRole = useSelector(selectActiveRole);
+  const activeDivisionId = useSelector(selectActiveDivisionId);
   const [open, setOpen] = useState(false);
 
   const initials = user?.name
@@ -22,6 +23,13 @@ export default function UserDropdown() {
     .join('')
     .toUpperCase()
     .slice(0, 2) ?? 'U';
+
+  // Find active division name
+  const activeDivision = user?.memberships?.find(
+    (m: any) => (m.division?._id ?? m.division) === activeDivisionId
+  )?.division;
+
+  const divisionName = typeof activeDivision === 'string' ? null : activeDivision?.name;
 
   const handleLogout = () => {
     dispatch(clearCredentials());
@@ -35,6 +43,7 @@ export default function UserDropdown() {
           <p className="flex items-center gap-1 text-xs text-text-secondary">
             <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block shrink-0" />
             {ROLE_LABELS[activeRole] ?? activeRole ?? 'Member'}
+            {divisionName && <span className="text-text-muted">• {divisionName}</span>}
           </p>
         </div>
         <div className="w-9.5 h-9.5 rounded-xl bg-linear-to-br from-primary to-primary-light flex items-center justify-center text-white text-sm font-bold shrink-0 shadow-[0_4px_12px_var(--primary-glow)]">

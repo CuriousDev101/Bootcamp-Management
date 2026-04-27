@@ -31,12 +31,21 @@ const NAV_CONFIG = {
     { key: 'profile', label: 'Profile', icon: User },
     { key: 'settings', label: 'Settings', icon: Settings },
   ],
-  student: [
-    { key: 'sessions', label: 'Sessions', icon: BookOpen },
+  instructor: [
+    { key: 'sessions', label: 'My Sessions', icon: BookOpen },
     { key: 'attendance', label: 'Attendance', icon: CalendarDays },
-    { key: 'tasks', label: 'Tasks', icon: ClipboardList },
+    { key: 'bootcamps', label: 'My Bootcamps', icon: LayoutGrid },
+    { key: 'students', label: 'Students', icon: Users },
+    { key: 'resources', label: 'Resources', icon: BookOpen },
     { key: 'feedback', label: 'Feedback', icon: MessageSquare },
-    { key: 'resources', label: 'Resources', icon: LayoutGrid },
+    { key: 'notifications', label: 'Notifications', icon: Bell },
+    { key: 'profile', label: 'Profile', icon: User },
+    { key: 'settings', label: 'Settings', icon: Settings },
+  ],
+  student: [
+    { key: 'bootcamps', label: 'Browse Bootcamps', icon: BookOpen },
+    { key: 'my-bootcamps', label: 'My Bootcamps', icon: LayoutGrid },
+    { key: 'attendance', label: 'Attendance', icon: CalendarDays },
     { key: 'scanner', label: 'QR Scanner', icon: QrCode },
     { key: 'notifications', label: 'Notifications', icon: Bell },
     { key: 'profile', label: 'Profile', icon: User },
@@ -47,6 +56,7 @@ const NAV_CONFIG = {
 const ROLE_LABEL: Record<string, string> = {
   super_admin: 'Super Admin',
   division_admin: 'Division Admin',
+  instructor: 'Instructor',
   student: 'Student',
 };
 
@@ -60,6 +70,16 @@ export default function Sidebar({ activePage, onNavigate }: SidebarProps) {
   const activeRole = useSelector(selectActiveRole);
   const isCollapsed = !useSelector(selectSidebarOpen);
   const items = NAV_CONFIG[activeRole as keyof typeof NAV_CONFIG] ?? [];
+
+  const user = useSelector((state: any) => state.auth.user);
+  const activeDivisionId = useSelector((state: any) => state.auth.activeDivisionId);
+
+  // Find active division name
+  const activeDivision = user?.memberships?.find(
+    (m: any) => (m.division?._id ?? m.division) === activeDivisionId
+  )?.division;
+
+  const divisionName = typeof activeDivision === 'string' ? null : activeDivision?.name;
 
   return (
     <aside className={`
@@ -84,6 +104,9 @@ export default function Sidebar({ activePage, onNavigate }: SidebarProps) {
             <h2 className="text-[0.95rem] font-bold text-text-primary">Club Sessions</h2>
             <span className="text-[0.72rem] text-text-secondary font-normal">
               {ROLE_LABEL[activeRole] ?? 'BMS'}
+              {divisionName && activeRole !== 'super_admin' && (
+                <span className="text-text-muted"> • {divisionName}</span>
+              )}
             </span>
           </div>
         )}

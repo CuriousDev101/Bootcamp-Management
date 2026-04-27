@@ -96,6 +96,12 @@ const handleSwitch = async (opt: MembershipOption) => {
   }
 };
 
+  // Find current active option to display division name
+  const activeOption = options.find(opt => isActive(opt));
+  const displayLabel = activeOption?.role === 'super_admin'
+    ? ROLE_LABELS[activeRole]
+    : `${ROLE_LABELS[activeRole]} - ${activeOption?.sub ?? ''}`;
+
   return (
     <div className="relative">
       <button
@@ -107,8 +113,8 @@ const handleSwitch = async (opt: MembershipOption) => {
           size={14}
           className={`shrink-0 ${switching ? 'animate-spin' : ''}`}
         />
-        <span className="capitalize">
-          {ROLE_LABELS[activeRole] ?? activeRole}
+        <span className="capitalize whitespace-nowrap">
+          {displayLabel}
         </span>
         <ChevronDown
           size={12}

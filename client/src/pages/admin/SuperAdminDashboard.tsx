@@ -2,40 +2,34 @@ import { useState, type JSX } from 'react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import UsersPage from './UsersPage';
 import DivisionsPage from './DivisionsPage';
-// import AnalyticsPage    from './AnalyticsPage';
-// import AuditLogsPage    from './AuditLogsPage';
-// import FeedbackPage     from './FeedbackPage';
-// import MasterSchedulePage from './MasterSchedulePage';
-// import NotificationsPage  from '../shared/NotificationsPage';
-// import ProfilePage        from '../shared/ProfilePage';
-// import SettingsPage       from '../shared/SettingsPage';
+import AnalyticsPage from './AnalyticsPage';
+import NotificationsPage from '../NotificationsPage';
+import ProfilePage from '../ProfilePage';
+import SettingsPage from '../SettingsPage';
 
 const PAGE_META: Record<string, { title: string; sub: string }> = {
-  analytics: { title: 'Super Admin Dashboard', sub: 'System overview and management' },
+  analytics: { title: 'System Overview', sub: 'Platform analytics and performance metrics' },
   users: { title: 'User Management', sub: 'Manage platform users and roles' },
   divisions: { title: 'Division Management', sub: 'Manage bootcamp divisions' },
   'master-schedule': { title: 'Master Schedule', sub: 'Global view and attendance overrides' },
   feedback: { title: 'All Feedback', sub: 'Student feedback and ratings' },
   notifications: { title: 'Notifications', sub: 'Stay updated with system alerts' },
   audit: { title: 'Audit Logs', sub: 'System security and action tracking' },
-  profile: { title: 'My Profile', sub: 'Manage your account preferences' },
-  settings: { title: 'Settings', sub: 'Configure system preferences' },
+  profile: { title: 'My Profile', sub: 'View and manage your profile information' },
+  settings: { title: 'Settings', sub: 'Configure your account preferences' },
 };
 
 const PAGES: Record<string, JSX.Element> = {
+  analytics: <AnalyticsPage />,
   users: <UsersPage />,
   divisions: <DivisionsPage />,
-  // analytics:        <AnalyticsPage />,
-  // 'master-schedule':<MasterSchedulePage />,
-  // feedback:         <FeedbackPage />,
-  // notifications:    <NotificationsPage />,
-  // audit:            <AuditLogsPage />,
-  // profile:          <ProfilePage />,
-  // settings:         <SettingsPage />,
+  notifications: <NotificationsPage />,
+  profile: <ProfilePage />,
+  settings: <SettingsPage />,
 };
 
 export default function SuperAdminDashboard() {
-  const [activePage, setActivePage] = useState('users');
+  const [activePage, setActivePage] = useState('analytics');
   const meta = PAGE_META[activePage] ?? PAGE_META.analytics;
 
   return (
@@ -46,7 +40,7 @@ export default function SuperAdminDashboard() {
       subtitle={meta.sub}
       onNotificationClick={() => setActivePage('notifications')}
     >
-      {PAGES[activePage] ?? <UsersPage />}
+      {PAGES[activePage] ?? <AnalyticsPage />}
     </DashboardLayout>
   );
 }

@@ -21,6 +21,9 @@ import resourceRouter from "./routes/resource.route.js";
 import groupRouter from "./routes/group.route.js";
 import notificationRouter from "./routes/notification.route.js";
 import attendanceRouter from "./routes/attendance.route.js";
+import enrollmentRouter from "./routes/enrollment.route.js";
+import feedbackRouter from "./routes/feedback.route.js";
+import submissionRouter from "./routes/submission.route.js";
 
 const app: express.Application = express();
 
@@ -88,6 +91,9 @@ app.use("/api/resources", resourceRouter);
 app.use("/api/groups", groupRouter);
 app.use("/api/notifications", notificationRouter);
 app.use("/api/attendance", attendanceRouter);
+app.use("/api/enrollments", enrollmentRouter);
+app.use("/api/feedback", feedbackRouter);
+app.use("/api/submissions", submissionRouter);
 
 app.use((req, res) => {
   res.status(404).json({

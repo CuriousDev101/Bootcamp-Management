@@ -1,13 +1,13 @@
-import { useSelector } from 'react-redux';
 import { Bell } from 'lucide-react';
-import { selectUnreadCount } from '../../features/notifications/notificationsSlice';
+import { useNotifications } from '../../features/notifications/notificationsApi';
 
 interface NotificationBellProps {
   onClick?: () => void;
 }
 
 export default function NotificationBell({ onClick }: NotificationBellProps) {
-  const count = useSelector(selectUnreadCount);
+  const { data } = useNotifications();
+  const count = data?.unreadCount || 0;
 
   return (
     <button
@@ -17,7 +17,7 @@ export default function NotificationBell({ onClick }: NotificationBellProps) {
     >
       <Bell size={18} />
       {count > 0 && (
-        <span className="absolute -top-1 -right-1 w-4 h-4 bg-success rounded-full text-text-on-primary text-[0.7rem] font-bold flex items-center justify-center">
+        <span className="absolute -top-1 -right-1 w-4 h-4 bg-danger rounded-full text-white text-[0.7rem] font-bold flex items-center justify-center">
           {count > 9 ? '9+' : count}
         </span>
       )}

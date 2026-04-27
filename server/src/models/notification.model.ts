@@ -6,7 +6,7 @@ const notificationSchema = new mongoose.Schema<INotification>({
   message: { type: String, required: true },
   type: { 
     type: String, 
-    enum: ["system", "session", "task", "resource", "broadcast", "reminder"],
+    enum: ["system", "session", "task", "resource", "broadcast", "reminder", "enrollment", "general"],
     default: "system" 
   },
   read: { type: Boolean, default: false },
@@ -14,7 +14,7 @@ const notificationSchema = new mongoose.Schema<INotification>({
   // For broadcast notifications
   broadcastType: {
     type: String,
-    enum: ["division", "bootcamp", "all", "single"],
+    enum: ["division", "bootcamp", "all", "single", "enrollment", "general"],
     required: false,
   },
   broadcastAudience: {

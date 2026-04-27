@@ -6,8 +6,7 @@ import api from '../../lib/axios';
 export const useBootcamps = (divisionId?: string | null) =>
   useQuery<Bootcamp[]>({
     queryKey: ['bootcamps', divisionId],
-    queryFn:  () => api.get('/bootcamps', { params: { division: divisionId } }).then(r => r.data.data.bootcamps),
-    enabled:  !!divisionId,
+    queryFn:  () => api.get('/bootcamps', { params: divisionId ? { division: divisionId } : {} }).then(r => r.data.data.bootcamps),
   });
 
 export const useBootcamp = (id: string) =>
@@ -168,6 +167,13 @@ export const useResources = (sessionId: string) =>
     enabled:  !!sessionId,
   });
 
+export const useBootcampResources = (bootcampId: string) =>
+  useQuery<Resource[]>({
+    queryKey: ['bootcamp-resources', bootcampId],
+    queryFn:  () => api.get('/resources', { params: { bootcamp: bootcampId } }).then(r => r.data.data.resources),
+    enabled:  !!bootcampId,
+  });
+
 export const useCreateResource = (sessionId: string, bootcampId: string) => {
   const qc = useQueryClient();
   return useMutation({
@@ -207,14 +213,77 @@ export const useAttendance = (sessionId: string) =>
     enabled:  !!sessionId,
   });
 
+export const useSessionAttendance = (sessionId: string) =>
+  useQuery({
+    queryKey: ['session-attendance', sessionId],
+    queryFn:  () => api.get(`/attendance/session/${sessionId}`).then(r => r.data.data),
+    enabled:  !!sessionId,
+  });
+
 export const useMarkAttendance = (sessionId: string) => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: { student: string; status: Attendance['status']; note?: string }) =>
       api.patch(`/sessions/${sessionId}/attendance`, body).then(r => r.data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['attendance', sessionId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['attendance', sessionId] });
+      qc.invalidateQueries({ queryKey: ['session-attendance', sessionId] });
+    },
   });
 };
+
+export const useMarkAttendanceManual = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { studentId: string; sessionId: string; status: Attendance['status']; note?: string }) =>
+      api.post('/attendance/mark', body).then(r => r.data),
+    onSuccess: (_, variables) => {
+      qc.invalidateQueries({ queryKey: ['attendance', variables.sessionId] });
+      qc.invalidateQueries({ queryKey: ['session-attendance', variables.sessionId] });
+    },
+  });
+};
+
+export const useUpdateAttendance = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, sessionId, ...body }: { id: string; sessionId: string; status?: Attendance['status']; note?: string }) =>
+      api.patch(`/attendance/${id}`, body).then(r => r.data),
+    onSuccess: (_, variables) => {
+      qc.invalidateQueries({ queryKey: ['attendance', variables.sessionId] });
+      qc.invalidateQueries({ queryKey: ['session-attendance', variables.sessionId] });
+    },
+  });
+};
+
+export const useGenerateQR = () => {
+  return useMutation({
+    mutationFn: (sessionId: string) =>
+      api.post(`/attendance/generate/${sessionId}`).then(r => r.data.data),
+  });
+};
+
+export const useScanQR = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (qrToken: string) =>
+      api.post('/attendance/scan', { qrToken }).then(r => r.data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['my-attendance'] }),
+  });
+};
+
+export const useMyAttendance = () =>
+  useQuery({
+    queryKey: ['my-attendance'],
+    queryFn: () => api.get('/attendance/me').then(r => r.data.data),
+  });
+
+export const useBootcampAttendanceStats = (bootcampId: string, params?: { fromDate?: string; toDate?: string }) =>
+  useQuery({
+    queryKey: ['bootcamp-attendance-stats', bootcampId, params],
+    queryFn: () => api.get(`/attendance/bootcamp/${bootcampId}/stats`, { params }).then(r => r.data.data),
+    enabled: !!bootcampId,
+  });
 
 // ─── Instructor Assignments ───────────────────────────────────────────────────
 export const useInstructorAssignments = (bootcampId: string) =>
@@ -240,3 +309,12 @@ export const useFeedback = (sessionId: string) =>
     queryFn:  () => api.get(`/sessions/${sessionId}/feedback`).then(r => r.data.data.feedback),
     enabled:  !!sessionId,
   });
+
+export const useSubmitFeedback = (sessionId: string) => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { rating: number; comment?: string }) =>
+      api.post(`/sessions/${sessionId}/feedback`, body).then(r => r.data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['feedback', sessionId] }),
+  });
+};
