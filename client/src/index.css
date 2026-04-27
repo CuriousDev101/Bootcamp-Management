@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ─── Tailwind CSS 4 Custom Dark Mode Variant ─────────────────────────── */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ─── Tailwind CSS 4 Theme Configuration ───────────────────────────────── */
+@theme {
+  /* Fonts */
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Colors - Primary */
+  --color-primary: #025159;
+  --color-primary-dark: #01343A;
+  --color-primary-light: #026872;
+  
+  /* Colors - Semantic */
+  --color-success: #00b894;
+  --color-success-light: rgba(0, 184, 148, 0.15);
+  --color-warning: #fdcb6e;
+  --color-warning-light: rgba(253, 203, 110, 0.15);
+  --color-danger: #d63031;
+  --color-danger-light: rgba(214, 48, 49, 0.12);
+  --color-info: #0984e3;
+  --color-info-light: rgba(9, 132, 227, 0.12);
+  
+  /* Colors - Background */
+  --color-bg: #f4f5fb;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #ffffff;
+  --color-bg-input: #f7f8fc;
+  --color-bg-hover: #f0f0f9;
+  --color-bg-active: rgba(2, 89, 97, 0.1);
+  
+  /* Colors - Text */
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-text-on-primary: #ffffff;
+  
+  /* Colors - Border */
+  --color-border: #e5e7eb;
+  
+  /* Dark mode colors */
+  --color-bg-dark: #0f0f1a;
+  --color-bg-card-dark: #1a1a2e;
+  --color-bg-sidebar-dark: #13131f;
+  --color-bg-input-dark: #1e1e30;
+  --color-bg-hover-dark: #22223a;
+  --color-bg-active-dark: rgba(2, 89, 97, 0.18);
+  
+  --color-text-primary-dark: #e8e8f5;
+  --color-text-secondary-dark: #9090b0;
+  --color-text-muted-dark: #5a5a7a;
+  
+  --color-border-dark: #2a2a42;
+  
+  /* Shadows */
+  --shadow-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-shadow-primary: 0 4px 20px rgba(2, 89, 97, 0.35);
+  
+  /* Dark mode shadows */
+  --shadow-shadow-sm-dark: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-shadow-lg-dark: 0 10px 40px rgba(0, 0, 0, 0.4);
+  
+  /* Border Radius */
+  --radius-radius-sm: 8px;
+  --radius-radius: 12px;
+  --radius-radius-lg: 16px;
+  --radius-radius-xl: 24px;
+  --radius-radius-full: 9999px;
+  
+  /* Spacing */
+  --spacing-sidebar-width: 260px;
+  --spacing-sidebar-mini-width: 80px;
+  --spacing-header-height: 72px;
+  
+  /* Transitions */
+  --ease-fluid: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.3s var(--ease-fluid);
+  
+  /* Animations */
+  --animate-slide-up: slideUp 0.5s var(--ease-fluid);
+  --animate-slide-in: slideIn 0.3s var(--ease-fluid);
+  --animate-fade-in: fadeIn 0.18s ease;
+}
+
+.btn-primary {
+  @apply bg-primary text-white border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-primary hover:text-white;
+}
+
+.btn-secondary {
+  @apply bg-bg-input text-text-primary border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-bg-hover hover:text-text-primary;
+}
+
+.btn-danger {
+  @apply bg-danger-light text-danger border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-danger hover:text-danger;
+}
+
+.btn-warning {
+  @apply bg-warning-light text-warning border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-warning hover:text-warning;
+}
+
+.btn-success {
+  @apply bg-success-light text-success border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-success hover:text-success;
+}
+
+.btn-info {
+  @apply bg-info-light text-info border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-info hover:text-info;
+}
+
+.btn-light {
+  @apply bg-bg-input text-text-primary border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-bg-hover hover:text-text-primary;
+}
+
+.btn-dark {
+  @apply bg-bg-input text-text-primary border-none rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-bg-hover hover:text-text-primary;
+}
+
+.action-btn {
+  @apply flex items-center gap-2 px-4 py-2.5 rounded-radius-sm bg-primary text-text-on-primary font-semibold text-sm transition-all duration-300 hover:opacity-90;
+}
+
+.action-btn-edit {
+  @apply flex items-center gap-2 px-4 py-2.5 rounded-radius-sm bg-bg-input text-text-primary font-semibold text-sm transition-all duration-300 hover:bg-bg-hover hover:text-text-primary;
+}
+
+.action-btn-delete {
+  @apply flex items-center gap-2 px-4 py-2.5 rounded-radius-sm bg-danger text-text-on-primary font-semibold text-sm transition-all duration-300 hover:opacity-90;
+}
+
+.card {
+  @apply flex flex-col justify-between px-6 py-8 text-text-muted gap-3 bg-bg-card rounded-radius border border-border shadow-shadow-sm overflow-hidden;
+}
+
+.card-header {
+  @apply flex items-start gap-4;
+}
+
+.modal-overlay {
+  @apply fixed inset-0 z-9999 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in;
+}
+
+.modal {
+  @apply bg-bg-card rounded-radius-lg p-7 w-full max-w-[520px] border border-border shadow-shadow-lg relative z-10 animate-slide-up;
+}
+
+
+.modal-header {
+  @apply flex items-center justify-between mb-5;
+}
+
+.modal-close {
+  @apply flex items-center justify-center w-8 h-8 rounded-full border-none cursor-pointer transition-all duration-300 shrink-0 bg-bg-input text-text-primary hover:bg-danger-light hover:text-danger;
+}
+
+.modal-form {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.form-group {
+  @apply flex flex-col gap-1.5;
+}
+
+.form-group label {
+  @apply text-[0.82rem] font-semibold text-text-secondary;
+}
+
+.form-group input {
+  @apply w-full pl-3 py-2.5 border-[1.5px] border-border rounded-radius-sm bg-bg-input text-text-primary text-sm outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:bg-bg-card;
+}
+
+.form-group textarea {
+  @apply w-full pl-4 py-2.5 border-[1.5px] border-border rounded-radius-sm bg-bg-input text-text-primary text-sm outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:bg-bg-card;
+}
+
+.form-group select {
+  @apply w-full pl-4 py-2.5 border-[1.5px] border-border rounded-radius-sm bg-bg-input text-text-primary text-sm outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:bg-bg-card cursor-pointer;
+}
+
+.form-group .form-input {
+  @apply w-full pl-4 py-2.5 border-[1.5px] border-border rounded-radius-sm bg-bg-input text-text-primary text-sm outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:bg-bg-card;
+}
+
+.form-group .form-textarea {
+  @apply w-full pl-9 pr-11 py-2.5 border-[1.5px] border-border rounded-radius-sm bg-bg-input text-text-primary text-sm outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:bg-bg-card;
+}
+
+.modal-actions {
+  @apply mt-5 flex justify-end gap-2.5;
+}
+
+.modal-success {
+  @apply bg-success-light text-success rounded-radius-sm px-4 py-2 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-success hover:text-success;
+}
+
+.btn-primary {
+  @apply bg-primary text-white border-none rounded-radius-sm px-5 py-2.5 flex items-center justify-center cursor-pointer transition-all duration-300 font-medium text-sm;
+}
+
+.btn-primary:hover:not(:disabled) {
+  @apply bg-primary-dark transform -translate-y-0.5 shadow-shadow-primary;
+}
+
+.btn-primary:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-bg-input text-text-primary border border-border rounded-radius-sm px-5 py-2.5 flex items-center justify-center cursor-pointer transition-all duration-300 font-medium text-sm;
+}
+
+.btn-secondary:hover {
+  @apply bg-bg-hover border-primary text-primary transform -translate-y-0.5;
+}
+
+.form-input {
+  @apply w-full px-4 py-2.5 border-[1.5px] border-border rounded-radius-sm bg-bg-input text-text-primary text-sm outline-none transition-all duration-300;
+}
+
+.form-input:focus {
+  @apply border-primary ring-4 ring-primary/15 bg-bg-card;
+}
+
+.form-input::placeholder {
+  @apply text-text-muted;
+}
+
+.form-group label {
+  @apply text-[0.82rem] font-semibold text-text-secondary mb-1.5 block;
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+/* ─── Dark Mode Overrides ───────────────────────────────────────────────── */
+[data-theme='dark'] {
+  --color-bg: var(--color-bg-dark);
+  --color-bg-card: var(--color-bg-card-dark);
+  --color-bg-sidebar: var(--color-bg-sidebar-dark);
+  --color-bg-input: var(--color-bg-input-dark);
+  --color-bg-hover: var(--color-bg-hover-dark);
+  --color-bg-active: var(--color-bg-active-dark);
+  
+  --color-text-primary: var(--color-text-primary-dark);
+  --color-text-secondary: var(--color-text-secondary-dark);
+  --color-text-muted: var(--color-text-muted-dark);
+  
+  --color-border: var(--color-border-dark);
+  
+  --shadow-shadow-sm: var(--shadow-shadow-sm-dark);
+  --shadow-shadow: var(--shadow-shadow-dark);
+  --shadow-shadow-lg: var(--shadow-shadow-lg-dark);
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  height: 100vh;
+  overflow: hidden;
+  transition: background-color 0.3s, color 0.3s;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-spin {
+  animation: spin 0.6s linear infinite;
+}
+
+/* Utility animation classes */
+.animate-slide-up {
+  animation: var(--animate-slide-up);
+}
+
+.animate-slide-in {
+  animation: var(--animate-slide-in);
+}
+
+.animate-fade-in {
+  animation: var(--animate-fade-in);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar for dropdown */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: var(--bg-input);
+  border-radius: 10px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
