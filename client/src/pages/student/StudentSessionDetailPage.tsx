@@ -29,6 +29,13 @@ import {
 
 type TabType = 'tasks' | 'resources' | 'attendance' | 'feedback';
 
+const toLocalTime = (date: string) =>
+  new Date(date).toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  });
+
 export default function StudentSessionDetailPage() {
   const { bootcampId, sessionId } = useParams<{ bootcampId: string; sessionId: string }>();
   const navigate = useNavigate();
@@ -50,7 +57,7 @@ export default function StudentSessionDetailPage() {
     );
   }
 
-  const isPast = new Date(session.date) < new Date();
+  const isPast = new Date(session.startTime) < new Date();
 
   return (
     <div className="flex flex-col gap-5">
@@ -90,7 +97,7 @@ export default function StudentSessionDetailPage() {
             <div>
               <div className="text-xs text-text-muted">Date</div>
               <div className="font-semibold text-text-primary">
-                {new Date(session.date).toLocaleDateString()}
+                {new Date(session.startTime).toLocaleDateString()}
               </div>
             </div>
           </div>
@@ -99,7 +106,7 @@ export default function StudentSessionDetailPage() {
             <div>
               <div className="text-xs text-text-muted">Time</div>
               <div className="font-semibold text-text-primary">
-                {session.startTime} - {session.endTime}
+                {toLocalTime(session.startTime)} - {toLocalTime(session.endTime)}
               </div>
             </div>
           </div>
@@ -429,7 +436,7 @@ function FeedbackTab({ sessionId }: { sessionId: string }) {
     }
 
     try {
-      await submitFeedback.mutateAsync({ rating, comment: comment || undefined });
+      await submitFeedback.mutateAsync({ session: sessionId, rating, comment: comment || undefined });
       toast('Feedback submitted successfully');
       setSubmitted(true);
     } catch (err: any) {

@@ -118,7 +118,7 @@ export const submitFeedback = async (req: Request, res: Response, next: NextFunc
 // Aggregated feedback for a session (anonymous to instructor)
 export const getSessionFeedback = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { sessionId } = req.params;
+    const sessionId = req.params.sessionId as string;
 
     const session = await Session.findById(sessionId).populate("bootcamp");
     if (!session) {

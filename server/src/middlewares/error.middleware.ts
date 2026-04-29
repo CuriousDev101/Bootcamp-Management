@@ -48,7 +48,7 @@ export const errorHandler = (err: any, _req: Request, res: Response, _next: Next
   res.status(statusCode).json({
     status: "error",
     message,
-    errors: Object.keys(errors).length > 0 ? errors : undefined,
+    errors: Object.keys(errors ?? {}).length ? errors : undefined,
     stack: process.env.NODE_ENV === "development" ? err.stack : undefined,
   })
 }

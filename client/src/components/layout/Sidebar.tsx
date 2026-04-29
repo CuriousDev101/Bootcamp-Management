@@ -8,7 +8,7 @@ import { toggleSidebar, selectSidebarOpen } from '../../features/ui/uiSlice';
 
 const NAV_CONFIG = {
   super_admin: [
-    { key: 'analytics', label: 'System Analytics', icon: BarChart2 },
+    { key: 'overview', label: 'Overview', icon: BarChart2 },
     { key: 'users', label: 'User Management', icon: Users },
     { key: 'divisions', label: 'Division Management', icon: LayoutGrid },
     { key: 'master-schedule', label: 'Master Schedule', icon: CalendarDays },
@@ -45,6 +45,7 @@ const NAV_CONFIG = {
   student: [
     { key: 'bootcamps', label: 'Browse Bootcamps', icon: BookOpen },
     { key: 'my-bootcamps', label: 'My Bootcamps', icon: LayoutGrid },
+    { key: 'tasks', label: 'My Tasks', icon: ClipboardList },
     { key: 'attendance', label: 'Attendance', icon: CalendarDays },
     { key: 'scanner', label: 'QR Scanner', icon: QrCode },
     { key: 'notifications', label: 'Notifications', icon: Bell },

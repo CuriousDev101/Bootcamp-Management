@@ -49,6 +49,12 @@ export const useSessions = (bootcampId: string) =>
     enabled:  !!bootcampId,
   });
 
+export const useAllSessions = (filters?: { division?: string }) =>
+  useQuery({
+    queryKey: ['all-sessions', filters],
+    queryFn: () => api.get('/sessions', { params: filters }).then(r => r.data.data),
+  });
+
 export const useCreateSession = (bootcampId: string) => {
   const qc = useQueryClient();
   return useMutation({
@@ -220,6 +226,12 @@ export const useSessionAttendance = (sessionId: string) =>
     enabled:  !!sessionId,
   });
 
+export const useAllAttendance = (filters?: { division?: string; bootcamp?: string; session?: string; fromDate?: string; toDate?: string }) =>
+  useQuery({
+    queryKey: ['all-attendance', filters],
+    queryFn: () => api.get('/attendance', { params: filters }).then(r => r.data.data),
+  });
+
 export const useMarkAttendance = (sessionId: string) => {
   const qc = useQueryClient();
   return useMutation({
@@ -240,6 +252,8 @@ export const useMarkAttendanceManual = () => {
     onSuccess: (_, variables) => {
       qc.invalidateQueries({ queryKey: ['attendance', variables.sessionId] });
       qc.invalidateQueries({ queryKey: ['session-attendance', variables.sessionId] });
+      qc.invalidateQueries({ queryKey: ['all-attendance'] });
+      qc.invalidateQueries({ queryKey: ['my-attendance'] });
     },
   });
 };
@@ -252,6 +266,8 @@ export const useUpdateAttendance = () => {
     onSuccess: (_, variables) => {
       qc.invalidateQueries({ queryKey: ['attendance', variables.sessionId] });
       qc.invalidateQueries({ queryKey: ['session-attendance', variables.sessionId] });
+      qc.invalidateQueries({ queryKey: ['all-attendance'] });
+      qc.invalidateQueries({ queryKey: ['my-attendance'] });
     },
   });
 };
@@ -268,7 +284,11 @@ export const useScanQR = () => {
   return useMutation({
     mutationFn: (qrToken: string) =>
       api.post('/attendance/scan', { qrToken }).then(r => r.data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['my-attendance'] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['my-attendance'] });
+      qc.invalidateQueries({ queryKey: ['session-attendance'] });
+      qc.invalidateQueries({ queryKey: ['all-attendance'] });
+    },
   });
 };
 
@@ -306,15 +326,15 @@ export const useAssignInstructor = (bootcampId: string) => {
 export const useFeedback = (sessionId: string) =>
   useQuery<Feedback[]>({
     queryKey: ['feedback', sessionId],
-    queryFn:  () => api.get(`/sessions/${sessionId}/feedback`).then(r => r.data.data.feedback),
+    queryFn:  () => api.get(`/feedback/${sessionId}`).then(r => r.data.data.feedback),
     enabled:  !!sessionId,
   });
 
 export const useSubmitFeedback = (sessionId: string) => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: { rating: number; comment?: string }) =>
-      api.post(`/sessions/${sessionId}/feedback`, body).then(r => r.data),
+    mutationFn: (body: { session: string, rating: number; comment?: string }) =>
+      api.post(`/feedback`, body).then(r => r.data),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['feedback', sessionId] }),
   });
 };

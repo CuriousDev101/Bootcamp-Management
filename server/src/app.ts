@@ -24,6 +24,7 @@ import attendanceRouter from "./routes/attendance.route.js";
 import enrollmentRouter from "./routes/enrollment.route.js";
 import feedbackRouter from "./routes/feedback.route.js";
 import submissionRouter from "./routes/submission.route.js";
+import reportRouter from "./routes/report.route.js";
 
 const app: express.Application = express();
 
@@ -94,6 +95,7 @@ app.use("/api/attendance", attendanceRouter);
 app.use("/api/enrollments", enrollmentRouter);
 app.use("/api/feedback", feedbackRouter);
 app.use("/api/submissions", submissionRouter);
+app.use("/api/reports", reportRouter);
 
 app.use((req, res) => {
   res.status(404).json({

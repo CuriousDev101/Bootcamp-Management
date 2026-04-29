@@ -32,6 +32,14 @@ import {
 } from '../../features/bootcamps/bootcampsApi';
 import { useMyEnrollments } from '../../features/enrollments/enrollmentsApi';
 
+
+const toLocalTime = (date: string) =>
+  new Date(date).toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  });
+
 export default function EnrolledBootcampDetailPage() {
   const { bootcampId } = useParams<{ bootcampId: string }>();
   const navigate = useNavigate();
@@ -65,9 +73,9 @@ export default function EnrolledBootcampDetailPage() {
       </div>
     );
   }
-
-  const upcomingSessions = sessions.filter((s: any) => new Date(s.date) > new Date());
-  const pastSessions = sessions.filter((s: any) => new Date(s.date) <= new Date());
+ 
+  const upcomingSessions = sessions.filter((s: any) => new Date(s.startTime) > new Date());
+  const pastSessions = sessions.filter((s: any) => new Date(s.startTime) <= new Date());
 
   return (
     <div className="flex flex-col gap-5">
@@ -93,19 +101,17 @@ export default function EnrolledBootcampDetailPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-bold px-2.5 py-1 rounded-full capitalize ${
-              bootcamp.status === 'ongoing' ? 'bg-success/10 text-success' :
-              bootcamp.status === 'upcoming' ? 'bg-primary/10 text-primary' :
-              'bg-text-muted/10 text-text-muted'
-            }`}>
+            <span className={`text-xs font-bold px-2.5 py-1 rounded-full capitalize ${bootcamp.status === 'ongoing' ? 'bg-success/10 text-success' :
+                bootcamp.status === 'upcoming' ? 'bg-primary/10 text-primary' :
+                  'bg-text-muted/10 text-text-muted'
+              }`}>
               {bootcamp.status}
             </span>
             {enrollment && (
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full capitalize ${
-                enrollment.status === 'active' ? 'bg-success/10 text-success' :
-                enrollment.status === 'completed' ? 'bg-primary/10 text-primary' :
-                'bg-text-muted/10 text-text-muted'
-              }`}>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-full capitalize ${enrollment.status === 'active' ? 'bg-success/10 text-success' :
+                  enrollment.status === 'completed' ? 'bg-primary/10 text-primary' :
+                    'bg-text-muted/10 text-text-muted'
+                }`}>
                 {enrollment.status}
               </span>
             )}
@@ -203,17 +209,16 @@ export default function EnrolledBootcampDetailPage() {
             {bootcampResources.map((resource: any) => (
               <div key={resource._id} className="card hover:border-primary/40 transition-all">
                 <div className="flex items-start gap-3 mb-3">
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                    resource.type === 'document' ? 'bg-primary/10' :
-                    resource.type === 'video' ? 'bg-danger/10' :
-                    resource.type === 'link' ? 'bg-info/10' :
-                    'bg-text-muted/10'
-                  }`}>
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${resource.type === 'document' ? 'bg-primary/10' :
+                      resource.type === 'video' ? 'bg-danger/10' :
+                        resource.type === 'link' ? 'bg-info/10' :
+                          'bg-text-muted/10'
+                    }`}>
                     <FileText size={18} className={
                       resource.type === 'document' ? 'text-primary' :
-                      resource.type === 'video' ? 'text-danger' :
-                      resource.type === 'link' ? 'text-info' :
-                      'text-text-muted'
+                        resource.type === 'video' ? 'text-danger' :
+                          resource.type === 'link' ? 'text-info' :
+                            'text-text-muted'
                     } />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -317,11 +322,13 @@ function ExpandableSessionCard({
 
   return (
     <div className={`card ${isPast ? 'opacity-75' : ''}`}>
-      <div className="flex items-start justify-between">
+      <div
+        className="flex items-start justify-between cursor-pointer"
+        onClick={() => navigate(`/student/bootcamps/${bootcampId}/sessions/${session._id}`)}
+      >
         <div className="flex items-start gap-3 flex-1">
-          <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-            isPast ? 'bg-text-muted/10' : 'bg-primary/10'
-          }`}>
+          <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${isPast ? 'bg-text-muted/10' : 'bg-primary/10'
+            }`}>
             <PlayCircle size={18} className={isPast ? 'text-text-muted' : 'text-primary'} />
           </div>
           <div className="flex-1">
@@ -332,11 +339,11 @@ function ExpandableSessionCard({
             <div className="flex items-center gap-4 text-xs text-text-muted">
               <div className="flex items-center gap-1">
                 <Calendar size={12} />
-                <span>{new Date(session.date).toLocaleDateString()}</span>
+                <span>{new Date(session.startTime).toLocaleDateString()}</span>
               </div>
               <div className="flex items-center gap-1">
                 <Clock size={12} />
-                <span>{session.startTime} - {session.endTime}</span>
+                <span>{toLocalTime(session.startTime)} - {toLocalTime(session.endTime)}</span>
               </div>
               {session.location && (
                 <span>{session.location}</span>
@@ -346,15 +353,12 @@ function ExpandableSessionCard({
         </div>
         <div className="flex items-center gap-2">
           <button
-            className="btn btn-secondary text-sm"
-            onClick={() => navigate(`/student/bootcamps/${bootcampId}/sessions/${session._id}`)}
-          >
-            Full Details
-          </button>
-          <button
             className="action-btn bg-primary/10 text-primary hover:bg-primary hover:text-white"
-            onClick={onToggle}
-            title={expanded ? 'Collapse' : 'Expand'}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggle();
+            }}
+            title={expanded ? 'Collapse preview' : 'Expand preview'}
           >
             {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </button>
@@ -402,11 +406,10 @@ function SessionPreview({ sessionId }: { sessionId: string }) {
                         </div>
                       )}
                     </div>
-                    <span className={`text-xs font-bold px-2 py-0.5 rounded capitalize shrink-0 ${
-                      task.type === 'assignment' ? 'bg-primary/10 text-primary' :
-                      task.type === 'quiz' ? 'bg-warning/10 text-warning' :
-                      'bg-success/10 text-success'
-                    }`}>
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded capitalize shrink-0 ${task.type === 'assignment' ? 'bg-primary/10 text-primary' :
+                        task.type === 'quiz' ? 'bg-warning/10 text-warning' :
+                          'bg-success/10 text-success'
+                      }`}>
                       {task.type}
                     </span>
                   </div>
@@ -475,16 +478,15 @@ function SessionPreview({ sessionId }: { sessionId: string }) {
         </h5>
         {myAttendance ? (
           <div className="flex items-center gap-3 p-3 rounded-lg bg-bg-card">
-            <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-              myAttendance.status === 'present' ? 'bg-success/10' :
-              myAttendance.status === 'absent' ? 'bg-danger/10' :
-              myAttendance.status === 'late' ? 'bg-warning/10' :
-              'bg-text-muted/10'
-            }`}>
+            <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${myAttendance.status === 'present' ? 'bg-success/10' :
+                myAttendance.status === 'absent' ? 'bg-danger/10' :
+                  myAttendance.status === 'late' ? 'bg-warning/10' :
+                    'bg-text-muted/10'
+              }`}>
               {myAttendance.status === 'present' ? <CheckCircle size={18} className="text-success" /> :
-               myAttendance.status === 'absent' ? <XCircle size={18} className="text-danger" /> :
-               myAttendance.status === 'late' ? <AlertCircle size={18} className="text-warning" /> :
-               <AlertCircle size={18} className="text-text-muted" />}
+                myAttendance.status === 'absent' ? <XCircle size={18} className="text-danger" /> :
+                  myAttendance.status === 'late' ? <AlertCircle size={18} className="text-warning" /> :
+                    <AlertCircle size={18} className="text-text-muted" />}
             </div>
             <div>
               <div className="font-semibold text-text-primary capitalize">{myAttendance.status}</div>

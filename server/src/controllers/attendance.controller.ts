@@ -36,7 +36,7 @@ const hasAttendancePermission = async (userId: Types.ObjectId, sessionId: string
   if (user.roles.includes("super_admin")) return true;
 
   // Division admin for the session's division
-  if (user.roles.includes("division_admin")) {
+  if (user.roles.includes("division_admin") || user.memberships.find(m => m.division.toString() === session.division.toString())) {
     const hasDivisionAccess = user.memberships.some(
       (m) => m.division.toString() === session.division.toString()
     );

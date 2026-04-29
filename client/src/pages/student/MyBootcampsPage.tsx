@@ -189,8 +189,8 @@ export default function MyBootcampsPage() {
               <h2>Drop Bootcamp?</h2>
               <button className="modal-close" onClick={() => setShowDropConfirm(null)}>×</button>
             </div>
-            <div className="modal-form">
-              <div className="flex items-start gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20">
+            <div className="">
+              <div className="flex  gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20">
                 <AlertCircle size={18} className="text-warning shrink-0 mt-0.5" />
                 <p className="text-sm text-text-secondary">
                   Are you sure you want to drop this bootcamp? This action cannot be undone.

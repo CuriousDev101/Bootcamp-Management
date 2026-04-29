@@ -176,11 +176,17 @@ export interface IProgress extends Document {
 	submittedBy: Types.ObjectId | IUser;
 	title: string;
 	description: string;
+	feedback: string;
+	status: "submitted" | "reviewed";
+	score: number;
+	reviewedAt: Date;
+	reviewedBy: Types.ObjectId | IUser;	
 	fileUrl?: string;
 	link?: string;
 	weekNumber: number;
 	year: number;
 	createdAt: Date;
+	updateAt: Date;
 }
 
 export interface IInstructorAssignment extends Document {

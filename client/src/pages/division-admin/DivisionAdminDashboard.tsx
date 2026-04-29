@@ -1,5 +1,7 @@
-import { useState, type JSX } from 'react';
+import { useState } from 'react';
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import OverviewPage from './OverviewPage';
 import BootcampsPage from './BootcampsPage';
 import BootcampDetailPage from './BootcampDetailPage';
 import StudentsPage from './StudentsPage';
@@ -9,6 +11,7 @@ import ProfilePage from '../ProfilePage';
 import SettingsPage from '../SettingsPage';
 
 const PAGE_META: Record<string, { title: string; sub: string }> = {
+  overview: { title: 'Overview', sub: 'Division dashboard and statistics' },
   bootcamps: { title: 'Bootcamps', sub: 'Manage your division bootcamps' },
   students: { title: 'Students', sub: 'Manage student accounts in your division' },
   attendance: { title: 'Attendance Analytics', sub: 'Track and analyze attendance across bootcamps' },
@@ -18,37 +21,22 @@ const PAGE_META: Record<string, { title: string; sub: string }> = {
 };
 
 export default function DivisionAdminDashboard() {
-  const [activePage, setActivePage] = useState('bootcamps');
-  // Drill into a specific bootcamp — stored as bootcamp._id or null
+  const navigate = useNavigate();
+  const location = useLocation();
   const [activeBootcampId, setActiveBootcampId] = useState<string | null>(null);
 
-  const meta = PAGE_META[activePage] ?? PAGE_META.bootcamps;
-
-  const handleNavigate = (page: string) => {
-    setActivePage(page);
-    setActiveBootcampId(null); // Reset bootcamp drill-down when switching pages
+  // Extract active page from URL path
+  const getActivePage = () => {
+    const path = location.pathname.split('/').filter(Boolean);
+    return path[1] || 'overview'; // /division-admin/overview -> 'overview'
   };
 
-  const renderPage = () => {
-    // Bootcamp detail drill-down — replaces the page content
-    if (activePage === 'bootcamps' && activeBootcampId) {
-      return (
-        <BootcampDetailPage
-          bootcampId={activeBootcampId}
-          onBack={() => setActiveBootcampId(null)}
-        />
-      );
-    }
+  const activePage = getActivePage();
+  const meta = PAGE_META[activePage] ?? PAGE_META.overview;
 
-    switch (activePage) {
-      case 'bootcamps': return <BootcampsPage onOpenBootcamp={setActiveBootcampId} />;
-      case 'students': return <StudentsPage />;
-      case 'attendance': return <AttendanceDashboardPage />;
-      case 'notifications': return <NotificationsPage />;
-      case 'profile': return <ProfilePage />;
-      case 'settings': return <SettingsPage />;
-      default: return <div className="p-10 text-text-muted text-sm">Page coming soon…</div>;
-    }
+  const handleNavigate = (page: string) => {
+    navigate(`/division-admin/${page}`);
+    setActiveBootcampId(null); // Reset bootcamp drill-down when switching pages
   };
 
   // Title changes when drilled into a bootcamp
@@ -63,7 +51,29 @@ export default function DivisionAdminDashboard() {
       subtitle={subtitle}
       onNotificationClick={() => handleNavigate('notifications')}
     >
-      {renderPage()}
+      <Routes>
+        <Route path="/" element={<Navigate to="/division-admin/overview" replace />} />
+        <Route path="/overview" element={<OverviewPage />} />
+        <Route
+          path="/bootcamps"
+          element={
+            activeBootcampId ? (
+              <BootcampDetailPage
+                bootcampId={activeBootcampId}
+                onBack={() => setActiveBootcampId(null)}
+              />
+            ) : (
+              <BootcampsPage onOpenBootcamp={setActiveBootcampId} />
+            )
+          }
+        />
+        <Route path="/students" element={<StudentsPage />} />
+        <Route path="/attendance" element={<AttendanceDashboardPage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="*" element={<Navigate to="/division-admin/overview" replace />} />
+      </Routes>
     </DashboardLayout>
   );
 }
